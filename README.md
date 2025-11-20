@@ -1,44 +1,37 @@
 
+
 # BTC SVG Minter
 
-Mintuj unikalne NFT BTC z grafiką SVG!
+Mint unique BTC NFTs with SVG graphics!
 
-## Opis projektu
+## Project Description
 
-BTC SVG Minter to aplikacja web3, która pozwala użytkownikom mintować limitowane NFT z wizerunkiem Bitcoina (BTC). Każdy token posiada indywidualną grafikę SVG (moneta + ticker BTC), kolor tła oraz unikalne metadane (nazwa, ticker, kolor, opis).
+BTC SVG Minter is a web3 application that allows users to mint limited edition NFTs featuring Bitcoin (BTC). Each token has a unique SVG graphic (coin + BTC ticker), background color, and custom metadata (name, ticker, color, description).
 
-### Główne cechy
+### Main Features
 
-- Mintowanie NFT BTC z grafiką SVG generowaną on-chain
-- Unikalne tło i ticker pod monetą
-- Limitowana kolekcja (max 1000 sztuk)
-- Metadane: nazwa, ticker, kolor, opis
-- Prosty, intuicyjny interfejs
+- Mint BTC NFTs with on-chain generated SVG graphics
+- Unique background and ticker under the coin
+- Limited collection (max 1000 pieces)
+- Metadata: name, ticker, color, description
+- Simple, intuitive interface
 
-### Technologie
+### Technologies
 
-- Solidity (smart contract generujący SVG i metadane)
-- Hardhat (deploy, testy)
+- Solidity (smart contract generating SVG and metadata)
+- Hardhat (deployment, testing)
 - Next.js (frontend)
-- RainbowKit, Wagmi, Viem (integracja z portfelem)
+- RainbowKit, Wagmi, Viem (wallet integration)
 
-## Jak działa mintowanie?
+## How does minting work?
 
+During minting, the contract generates SVG graphics and metadata for Bitcoin (BTC). Everything is stored on-chain, and the user receives a unique BTC NFT.
 
-### O kontrakcie
-
-Kontrakt napisany w Solidity odpowiada za generowanie grafiki SVG oraz metadanych bezpośrednio na blockchainie. Każdy NFT BTC jest tworzony w momencie mintowania – kontrakt zapewnia unikalność, limitowaną podaż (max 1000 sztuk) oraz przechowywanie wszystkich danych on-chain. Dzięki temu kolekcja jest w pełni zdecentralizowana i nie wymaga zewnętrznych serwerów.
-
-Podczas mintowania:
-- generowana jest grafika SVG z motywem BTC
-- tworzony jest opis, ticker i kolor tła
-- całość trafia do metadanych NFT
-
-## Przykładowy widok
+## Example view
 
 ![BTC SVG Minter](./packages/nextjs/public/btc1.svg)
 
-## Licencja
+## License
 
-Projekt open-source, możesz go dowolnie rozwijać i modyfikować!
+This project is open-source. You can freely develop and modify it!
 
