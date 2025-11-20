@@ -2,36 +2,35 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import type { NextPage } from "next";
 import { formatEther } from "viem";
 import { useAccount } from "wagmi";
 import { useScaffoldContract, useScaffoldReadContract, useScaffoldWriteContract } from "~~/hooks/scaffold-eth";
 
-const YourLoogies: NextPage = () => {
+const YourLoogies = () => {
   const { address: connectedAddress } = useAccount();
   const [yourLoogies, setYourLoogies] = useState<any[]>();
   const [loadingLoogies, setLoadingLoogies] = useState(true);
 
   const { data: price } = useScaffoldReadContract({
-    contractName: "YourCollectible",
+    contractName: "CryptoCoinCollectible",
     functionName: "price",
   });
 
   const { data: totalSupply } = useScaffoldReadContract({
-    contractName: "YourCollectible",
+    contractName: "CryptoCoinCollectible",
     functionName: "totalSupply",
   });
 
   const { data: balance } = useScaffoldReadContract({
-    contractName: "YourCollectible",
+    contractName: "CryptoCoinCollectible",
     functionName: "balanceOf",
     args: [connectedAddress],
   });
 
-  const { writeContractAsync } = useScaffoldWriteContract({ contractName: "YourCollectible" });
+  const { writeContractAsync } = useScaffoldWriteContract({ contractName: "CryptoCoinCollectible" });
 
   const { data: contract } = useScaffoldContract({
-    contractName: "YourCollectible",
+    contractName: "CryptoCoinCollectible",
   });
 
   useEffect(() => {
@@ -111,7 +110,7 @@ const YourLoogies: NextPage = () => {
                         className="flex flex-col bg-base-100 p-5 text-center items-center max-w-xs rounded-3xl"
                       >
                         <h2 className="text-xl font-bold">{loogie.name}</h2>
-                        <Image src={loogie.image} alt={loogie.name} width="300" height="300" />
+                        <Image src={loogie.image} alt={loogie.name} width={300} height={300} />
                         <p>{loogie.description}</p>
                       </div>
                     );
